@@ -1,0 +1,316 @@
+<!-- ==== Témoignages — carré / Host Grotesk / Uncode-friendly / 4 colonnes desktop strict ==== -->
+<div id="ox-tst" class="ox-tst" aria-label="Témoignages clients">
+  <!-- Police -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .ox-tst{
+      --ink:#0b0f16; 
+      --muted:#6a7482; 
+      --line:#eff2f6; 
+      --card:#fff;
+      --radius:24px; 
+      --gap:32px; 
+      --shadow:0 2px 6px rgba(0,0,0,.03);
+
+      --edge-pad:clamp(0px,2vw,16px);
+      --peek:clamp(20px,6vw,120px);
+
+      font-family:"Host Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      color:var(--ink);
+      position:relative; isolation:isolate;
+      padding-left:var(--edge-pad); 
+      padding-right:var(--edge-pad);
+    }
+    .ox-tst, .ox-tst *{ box-sizing:border-box; }
+    .ox-tst p{ margin:0; } .ox-tst img{ display:block; }
+
+    .ox-wrap{ width:100%; margin:0; max-width:100%; }
+    .ox-rail{
+      position:relative; padding-top:56px; contain:paint;
+      overflow:visible;
+    }
+
+    .ox-nav{
+      position:absolute; top:0; right:var(--edge-pad);
+      display:flex; gap:10px; align-items:center; z-index:3;
+    }
+
+    .ox-arrow{
+      width:40px; height:40px; border-radius:999px;
+      background:#fff; border:1px solid var(--line); box-shadow:var(--shadow);
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      user-select:none; transition:transform .1s ease;
+    }
+    .ox-arrow:active{ transform:scale(.95); }
+
+    .ox-track{
+      display:flex; gap:var(--gap);
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+      scrollbar-width:none; overscroll-behavior-x:contain;
+      padding-inline:var(--peek);
+    }
+    .ox-track::-webkit-scrollbar{ display:none; }
+
+    /* 🧱 Mobile-first : 1 carte */
+    .ox-card{
+      background:var(--card); border:1px solid var(--line);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+      display:flex; flex-direction:column; justify-content:space-between;
+      aspect-ratio:1/1;
+      padding:28px;
+      scroll-snap-align:center;
+      min-height:360px;
+      transition:border-color .2s ease;
+      cursor:grab;
+
+      flex:0 0 100%;
+      max-width:100%;
+    }
+
+    .ox-text{
+      font-size:18px;
+      line-height:1.25;
+      max-width:32ch;
+      font-weight:300; /* base */
+    }
+    .ox-foot{ display:flex; align-items:center; gap:12px; margin-top:16px; }
+    .ox-avatar{ width:48px; height:48px; border-radius:50%; object-fit:cover; }
+    .ox-who{ display:grid; gap:4px; }
+    .ox-name{ font-weight:600; font-size:15.5px; }
+    .ox-role{ font-size:14px; color:var(--muted); }
+
+    /* 📲 Tablette : 2 cartes */
+    @media (min-width:768px) and (max-width:1023px){
+      .ox-text{ font-size:19px; }
+      .ox-card{
+        padding:32px;
+        min-height:380px;
+        scroll-snap-align:start;
+        flex:0 0 50%;
+        max-width:50%;
+      }
+    }
+
+    /* 🖥️ Desktop : EXACTEMENT 4 cartes visibles */
+    @media (min-width:1024px){
+      .ox-tst{
+        --peek:0px;
+      }
+      .ox-track{
+        padding-inline:0; /* 0 + (100% - 3*gap)/4 = 4 cartes nickel */
+      }
+      .ox-card{
+        padding:36px;
+        min-height:400px;
+        scroll-snap-align:start;
+        flex:0 0 calc((100% - 3*var(--gap)) / 4);
+        max-width:calc((100% - 3*var(--gap)) / 4);
+      }
+      .ox-text{
+        font-size:27px;   /* ✅ 27px sur desktop */
+        font-weight:400;  /* ✅ 400 weight */
+      }
+    }
+
+    .ox-dots{ display:none; justify-content:center; gap:6px; margin-top:16px; }
+    .ox-dot{
+      width:8px; height:8px; border-radius:999px; background:#cbd3db; opacity:.7;
+      transition:width .2s, background .2s;
+    }
+    .ox-dot[aria-current="true"]{ width:18px; background:#1f2bff; opacity:1; }
+
+    @media (max-width:767px){
+      .ox-dots{ display:flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .ox-card, .ox-dot{ transition:none!important; }
+    }
+
+    #ox-tst .ox-nav{ position:absolute; z-index:9999; pointer-events:auto; }
+    #ox-tst .ox-arrow{ position:relative; z-index:10000; pointer-events:auto; }
+    #ox-tst .ox-track{ position:relative; z-index:1; }
+  </style>
+
+  <div class="ox-wrap">
+    <div class="ox-rail">
+      <!-- NAV -->
+      <div class="ox-nav">
+        <button class="ox-arrow" id="ox-prev" type="button" aria-label="Précédent">‹</button>
+        <button class="ox-arrow" id="ox-next" type="button" aria-label="Suivant">›</button>
+      </div>
+
+      <!-- TRACK -->
+      <div class="ox-track" id="ox-track">
+        <div class="ox-card">
+          <p class="ox-text">L'équipe a livré toutes nos attentes dans les délais. Une collaboration fluide et créative.</p>
+          <div class="ox-foot">
+            <img class="ox-avatar" src="https://randomuser.me/api/portraits/men/31.jpg" alt="">
+            <div class="ox-who"><span class="ox-name">Jack O'Holleran</span><span class="ox-role">PDG · Skale</span></div>
+          </div>
+        </div>
+
+        <div class="ox-card">
+          <p class="ox-text">Nous avons été ravis du rendu 3D créé pour notre site — exactement ce que nous espérions.</p>
+          <div class="ox-foot">
+            <img class="ox-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
+            <div class="ox-who"><span class="ox-name">Allison O'Holleran</span><span class="ox-role">Membre du conseil · Coombsville Napa</span></div>
+          </div>
+        </div>
+
+        <div class="ox-card">
+          <p class="ox-text">Design clair, composants propres, pages rapides. Je recommande totalement Orexlab.</p>
+          <div class="ox-foot">
+            <img class="ox-avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+            <div class="ox-who"><span class="ox-name">Kévin Morel</span><span class="ox-role">Freelance · Kode Lagon</span></div>
+          </div>
+        </div>
+
+        <div class="ox-card">
+          <p class="ox-text">Notre lancement e-commerce s'est déroulé sans accroc : UX claire, branding net, ventes rapides.</p>
+          <div class="ox-foot">
+            <img class="ox-avatar" src="https://randomuser.me/api/portraits/women/12.jpg" alt="">
+            <div class="ox-who"><span class="ox-name">Nadia Benyahia</span><span class="ox-role">Co-fondatrice · L'Atelier Zing</span></div>
+          </div>
+        </div>
+
+        <div class="ox-card">
+          <p class="ox-text">Livraison rapide, à l'écoute des retours, ajustements efficaces. Je recommande vivement.</p>
+          <div class="ox-foot">
+            <img class="ox-avatar" src="https://randomuser.me/api/portraits/men/12.jpg" alt="">
+            <div class="ox-who"><span class="ox-name">Rohan Deshpande</span><span class="ox-role">Chef produit · Truemeds</span></div>
+          </div>
+        </div>
+
+        <div class="ox-card">
+          <p class="ox-text">Équipe réactive, bienveillante et professionnelle tout au long du projet.</p>
+          <div class="ox-foot">
+            <img class="ox-avatar" src="https://randomuser.me/api/portraits/men/64.jpg" alt="">
+            <div class="ox-who"><span class="ox-name">Ashkan Seifizadeh</span><span class="ox-role">Directeur créatif · Boof</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOTS -->
+      <div class="ox-dots" id="ox-dots"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const track=document.getElementById("ox-track"),
+            cards=[...track.querySelectorAll(".ox-card")],
+            dots=document.getElementById("ox-dots"),
+            prev=document.getElementById("ox-prev"),
+            next=document.getElementById("ox-next");
+
+      let isDragging=false, startX=0, scrollLeft=0;
+
+      const centerMetric = ()=>{
+        const rTrack = track.getBoundingClientRect();
+        const mid = rTrack.left + rTrack.width/2;
+        let idx=0, best=Infinity;
+        cards.forEach((c,i)=>{
+          const r=c.getBoundingClientRect();
+          const d=Math.abs((r.left + r.width/2) - mid);
+          if(d<best){best=d; idx=i;}
+        });
+        return idx;
+      };
+
+      const scrollToIndex = (i, smooth=true)=>{
+        const target = cards[Math.max(0, Math.min(cards.length-1, i))];
+        if(!target) return;
+
+        const trackRect   = track.getBoundingClientRect();
+        const cardRect    = target.getBoundingClientRect();
+        const trackCenter = trackRect.left + trackRect.width/2;
+        const cardCenter  = cardRect.left + cardRect.width/2;
+        const delta       = cardCenter - trackCenter;
+
+        const snapPrev = track.style.scrollSnapType;
+        track.style.scrollSnapType = "none";
+
+        if (smooth) {
+          track.scrollTo({ left: track.scrollLeft + delta, behavior:"smooth" });
+        } else {
+          track.scrollLeft = track.scrollLeft + delta;
+        }
+
+        setTimeout(()=>{ track.style.scrollSnapType = snapPrev || "x mandatory"; }, 200);
+      };
+
+      /* dots */
+      cards.forEach((_,i)=>{
+        const b=document.createElement("button");
+        b.type="button"; b.style.all="unset"; b.style.cursor="pointer";
+        const d=document.createElement("span");
+        d.className="ox-dot"; if(i===0)d.setAttribute("aria-current","true");
+        b.appendChild(d);
+        b.addEventListener("click",(e)=>{ e.preventDefault(); e.stopPropagation(); scrollToIndex(i); });
+        dots.appendChild(b);
+      });
+
+      const setActive=()=>{
+        const idx = centerMetric();
+        dots.querySelectorAll(".ox-dot").forEach(d=>d.removeAttribute("aria-current"));
+        const cur=dots.querySelectorAll(".ox-dot")[idx];
+        if(cur) cur.setAttribute("aria-current","true");
+      };
+      track.addEventListener("scroll",()=>requestAnimationFrame(setActive),{passive:true});
+      window.addEventListener("resize",()=>{ requestAnimationFrame(setActive); },{passive:true});
+
+      /* flèches */
+      const step = 1;
+      prev?.addEventListener("click",(e)=>{
+        e.preventDefault(); e.stopPropagation();
+        const i=centerMetric();
+        scrollToIndex(i - step);
+      });
+      next?.addEventListener("click",(e)=>{
+        e.preventDefault(); e.stopPropagation();
+        const i=centerMetric();
+        scrollToIndex(i + step);
+      });
+
+      /* drag souris */
+      track.addEventListener("mousedown",e=>{
+        if(e.target.closest(".ox-nav")) return;
+        isDragging=true;
+        startX=e.pageX-track.offsetLeft;
+        scrollLeft=track.scrollLeft;
+        track.style.scrollSnapType="none";
+      });
+      track.addEventListener("mouseleave",()=>{ isDragging=false; track.style.scrollSnapType="x mandatory"; });
+      track.addEventListener("mouseup",()=>{ isDragging=false; track.style.scrollSnapType="x mandatory"; });
+      track.addEventListener("mousemove",e=>{
+        if(!isDragging)return;
+        e.preventDefault();
+        const x=e.pageX-track.offsetLeft;
+        track.scrollLeft = scrollLeft - (x-startX)*1.5;
+      });
+
+      /* molette verticale = scroll horizontal */
+      track.addEventListener("wheel",e=>{
+        if(Math.abs(e.deltaY)>Math.abs(e.deltaX)) track.scrollLeft += e.deltaY;
+      },{passive:true});
+
+      const startCentered = ()=>{
+        if(!cards.length) return;
+        const mid = Math.floor(cards.length/2);
+        scrollToIndex(Math.max(0, mid-1), false);
+        setActive();
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(()=>requestAnimationFrame(startCentered));
+      } else {
+        window.addEventListener("load",()=>requestAnimationFrame(startCentered), {once:true});
+      }
+    })();
+  </script>
+</div>
